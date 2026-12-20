@@ -1,0 +1,35 @@
+/* Paper trading: order panel (right) and account manager (bottom). TradingView-like. */
+.tk { display: flex; flex-direction: column; gap: 10px; padding: 12px; font-size: 13px; }
+.tk-head { display: flex; align-items: baseline; gap: 8px; }
+.tk-head b { font-size: 15px; } .tk-head .tk-paper { margin-left: auto; font-size: 10px; letter-spacing: .5px; color: var(--warn); border: 1px solid var(--warn); border-radius: 3px; padding: 1px 5px; }
+.tk-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 0; position: relative; }
+.tk-side { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; font-variant-numeric: tabular-nums; }
+.tk-side:first-child { border-radius: 6px 0 0 6px; } .tk-side:last-child { border-radius: 0 6px 6px 0; align-items: flex-end; }
+.tk-side small { font-size: 11px; color: var(--muted); letter-spacing: .3px; } .tk-side span { font-size: 16px; }
+.tk-side.sell.on { background: var(--down); border-color: var(--down); color: #fff; } .tk-side.buy.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tk-side.on small { color: rgba(255,255,255,.85); }
+.tk-spread { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 10px; background: var(--bg2); border: 1px solid var(--border); border-radius: 3px; padding: 0 4px; color: var(--muted); }
+.tk-tabs { display: flex; border-bottom: 1px solid var(--border); }
+.tk-tab { flex: 1; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 6px 0; cursor: pointer; font-size: 13px; }
+.tk-tab.on { color: var(--text); border-bottom-color: var(--text); }
+.tk-row { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 8px; }
+.tk-row > label { color: var(--muted); font-size: 12px; }
+.tk-in { display: flex; gap: 4px; align-items: center; } .tk-in .input { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; } .tk-in .select { width: auto; }
+.tk-hint { font-size: 11px; color: var(--muted); grid-column: 2; margin-top: -4px; }
+.tk-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; } .tk-seg button { background: none; border: 0; color: var(--muted); padding: 3px 8px; cursor: pointer; font-size: 12px; } .tk-seg button.on { background: var(--bg4); color: var(--text); }
+.tk-br { border: 1px solid var(--border); border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.tk-br > label { display: flex; align-items: center; gap: 6px; cursor: pointer; } .tk-br.off .tk-in, .tk-br.off .tk-hint { display: none; }
+.tk-info { border-top: 1px solid var(--border); padding-top: 8px; display: flex; flex-direction: column; gap: 3px; font-variant-numeric: tabular-nums; }
+.tk-info div { display: flex; justify-content: space-between; gap: 8px; } .tk-info div span:first-child { color: var(--muted); }
+.tk-info details summary { cursor: pointer; color: var(--muted); font-size: 12px; } .tk-info details div { font-size: 12px; padding-left: 8px; }
+.tk-err { color: var(--down); font-size: 12px; min-height: 14px; }
+.tk-go { height: 40px; border: 0; border-radius: 6px; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; } .tk-go.buy { background: var(--accent); } .tk-go.sell { background: var(--down); } .tk-go:disabled { opacity: .5; cursor: not-allowed; }
+.tk-note { font-size: 11px; color: var(--muted); margin: 0; }
+.up { color: var(--up); } .down { color: var(--down); }
+/* account manager */
+.pa-strip .tvp-metric { min-width: 110px; }
+.pa-tbl td, .pa-tbl th { text-align: right; } .pa-tbl td:first-child, .pa-tbl th:first-child { text-align: left; }
+.pa-tbl .btn.sm { height: 22px; padding: 0 8px; font-size: 12px; }
+.pa-sum { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0; }
+.pa-sum .tvp-metric { border-bottom: 1px solid var(--border); }
+.pa-tools { display: flex; gap: 8px; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--border); font-size: 12px; }

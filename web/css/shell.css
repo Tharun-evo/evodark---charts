@@ -1,0 +1,86 @@
+/* Branding, top bar overflow arrows, bottom tab strip, watchlist logos and layout fixes. Loaded after app.css. */
+
+/* ---------- top bar brand (always visible, outside the scrolling strip) */
+#topbar { overflow: hidden; position: relative; padding: 0; }
+.tb-brand { display: flex; align-items: center; gap: 7px; flex-shrink: 0; height: 38px; padding: 0 10px 0 8px; cursor: pointer; border-right: 1px solid var(--frame); margin-right: 2px; user-select: none; }
+.tb-brand:hover { background: var(--bg3); }
+.brand-txt { display: flex; flex-direction: column; line-height: 1.12; white-space: nowrap; }
+.brand-txt b { font-size: 14px; font-weight: 750; letter-spacing: .7px; color: var(--text); }
+.brand-menu { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
+@media (max-width: 560px) { .tb-brand { padding: 0 8px; } .brand-txt b { font-size: 12px; } }
+
+.tb-scroll { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding-right: 4px; }
+.tb-scroll::-webkit-scrollbar { height: 0; display: none; }
+.tb-scroll > * { flex-shrink: 0; }
+
+/* ---------- overflow arrows (top bar + bottom panel tabs) */
+.sa-host { position: relative; }
+.sa { position: absolute; top: 0; bottom: 0; width: 28px; z-index: 6; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center; color: var(--text); }
+.sa[hidden] { display: none; }
+.sa-l { background: linear-gradient(to right, var(--bg) 62%, transparent); justify-items: start; padding-left: 4px; }
+.sa-r { background: linear-gradient(to left, var(--bg) 62%, transparent); justify-items: end; padding-right: 4px; }
+.sa svg { width: 18px; height: 18px; border-radius: 4px; }
+.sa:hover svg { background: var(--bg3); }
+
+#bottom .bt-tabs { overflow: hidden; position: relative; }
+#bottom .bt-scroll { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 2px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+#bottom .bt-scroll::-webkit-scrollbar { height: 0; display: none; }
+#bottom .bt-scroll > .tab { flex-shrink: 0; }
+#bottom .bt-tabs > [data-x="toggle"] { flex-shrink: 0; margin-left: 4px; }
+
+/* ---------- login page brand */
+.auth-brand { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+.auth-bname { display: flex; flex-direction: column; align-items: center; line-height: 1.3; }
+.auth-bname b { font-size: 22px; font-weight: 750; letter-spacing: 1px; }
+
+/* ---------- watchlist: logos, no overlapping columns at any panel width */
+.wl-wrap { container-type: inline-size; container-name: wl; min-height: 0; }
+.wl-top { min-height: 0; }
+.wl-logo { width: 20px; height: 20px; border-radius: 50%; object-fit: contain; background: #fff; flex-shrink: 0; display: block; }
+.wl-logo.badge { background: transparent; }
+.wl-row { min-width: 0; }
+.wl-row > * { min-width: 0; }
+.wl-row .v { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wl-hdr > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.wl-symcell { min-width: 0; overflow: hidden; }
+.wl-symcell .s { min-width: 0; flex: 0 1 auto; }
+.wl-head { min-width: 0; } .wl-title { min-width: 0; max-width: none; flex: 0 1 auto; }
+.wl-folder { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.wl-info { overflow-wrap: anywhere; }
+.wl-det { min-width: 0; overflow-x: hidden; }
+.wl-d-h { min-width: 0; } .wl-d-h b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wl-d-h .wl-logo { width: 24px; height: 24px; }
+.wl-d-n { overflow-wrap: anywhere; }
+.wl-d-p { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; row-gap: 2px; line-height: 1.15; }
+.wl-d-p > span { white-space: nowrap; }
+.wl-d-grid > * { min-width: 0; } .wl-d-grid b { text-align: right; white-space: nowrap; }
+.wl-rng > span { white-space: nowrap; }
+@container wl (max-width: 300px) {
+  .wl-row { font-size: 12px; gap: 4px; }
+  .wl-d-p { font-size: 22px; }
+}
+/* research section (research.js): keep its grids and rows inside the panel */
+#wl-res { min-width: 0; }
+#wl-res .rs-kv > *, #wl-res .rs-sub-h > * { min-width: 0; overflow-wrap: anywhere; }
+#wl-res .rs-sub-h { gap: 8px; } #wl-res .rs-sub-h b { white-space: nowrap; }
+#wl-res .rs-score { flex-wrap: wrap; }
+#wl-res .rs-h { min-width: 0; flex-wrap: wrap; }
+#wl-res .rs-lvs { min-width: 0; } #wl-res .rs-lvh { flex-shrink: 0; }
+#wl-res .rs-tbl { width: max-content; min-width: 100%; }
+#wl-res .rs-desc, #wl-res .rs-plain, #wl-res .rs-why, #wl-res .rs-src, #wl-res .rs-note { overflow-wrap: anywhere; }
+
+/* ---------- order panel (trade.js): nothing squeezed to zero width in a narrow right panel */
+.tk { container-type: inline-size; container-name: tk; min-width: 0; }
+.tk-head { flex-wrap: wrap; row-gap: 2px; min-width: 0; } .tk-head b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tk-in { flex-wrap: wrap; min-width: 0; } .tk-in .input { flex: 1 1 80px; }
+.tk-row > * { min-width: 0; }
+.tk-side { min-width: 0; } .tk-side span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.tk-err:empty { min-height: 0; }
+.tk-err { line-height: 1.35; }
+.tk-go { padding: 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tk-info div > span:last-child { text-align: right; }
+@container tk (max-width: 300px) {
+  .tk-row { grid-template-columns: 1fr; gap: 4px; }
+  .tk-hint { grid-column: 1; margin-top: 0; }
+  .tk-seg button { padding: 3px 6px; }
+}

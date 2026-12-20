@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EVODARK · Charts</title>
+<link rel="icon" type="image/svg+xml" href="/static/img/evodark.svg">
+<link rel="stylesheet" href="/static/css/app.css">
+<link rel="stylesheet" href="/static/css/panels-market.css">
+<link rel="stylesheet" href="/static/css/panels-quant.css">
+<link rel="stylesheet" href="/static/css/trading.css">
+<link rel="stylesheet" href="/static/css/events.css">
+<link rel="stylesheet" href="/static/css/shell.css">
+</head>
+<body>
+<div id="auth" class="hidden"></div>
+<div id="app" class="hidden">
+  <header id="topbar"></header>
+  <nav id="leftbar"></nav>
+  <main id="main"><div id="grid"></div><div id="rangebar"></div></main>
+  <aside id="right"><div class="rs-resize"></div><div class="panel-head" id="right-head"></div><div class="panel-wrap" id="right-body"></div></aside>
+  <nav id="strip"></nav>
+  <section id="bottom" class="collapsed"><div class="bt-resize"></div><div class="bt-tabs" id="bottom-tabs"></div><div class="bt-body" id="bottom-body"></div></section>
+  <footer id="status"></footer>
+</div>
+<div class="toasts" id="toasts"></div>
+<script type="module" src="/static/js/app/main.js"></script>
+</body>
+</html>
